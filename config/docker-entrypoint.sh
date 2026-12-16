@@ -141,6 +141,7 @@ case "$CMD" in
             --quantization auto_round \
             --kv-cache-dtype "$KV_CACHE_DTYPE" \
             --enable-prefix-caching \
+            --enable-prompt-tokens-details \
             --enable-chunked-prefill \
             --tensor-parallel-size "$TENSOR_PARALLEL" \
             --max-model-len "$MAX_MODEL_LEN" \
