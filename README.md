@@ -287,6 +287,7 @@ curl http://localhost:1234/v1/chat/completions \
 | `--quantization auto_round` | Matches the Frozenlock weights |
 | `--kv-cache-dtype fp8` | Halves KV memory vs FP16; 250K x 3 seqs fits on 48 GB (set via `KV_CACHE_DTYPE`) |
 | `--enable-prefix-caching` | Not default for Qwen3.8 hybrid attention; opt in |
+| `--enable-prompt-tokens-details` | Include cached token details in per-prompt usage stats |
 | `--enable-chunked-prefill` | Recommended alongside spec-decode for throughput |
 | `--speculative-config method=mtp, num_speculative_tokens=3` | ~2x throughput on code; 3 is the sweet spot (set via `NUM_SPECULATIVE_TOKENS`) |
 | `--max-num-seqs 3` | Solo user + subagents; raise for more concurrency |
