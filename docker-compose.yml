@@ -19,6 +19,8 @@ services:
       # - GPU_MEMORY_UTIL=0.92
       # - NUM_SPECULATIVE_TOKENS=3
       # - KV_CACHE_DTYPE=fp8
+      # - KV_OFFLOADING_SIZE= (GiB; empty disables offloading)
+      # - KV_OFFLOADING_BACKEND=native
       # - TEMPERATURE=0.6
       # - TOP_P=0.95
       # - TOP_K=20
