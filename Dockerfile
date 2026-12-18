@@ -1,7 +1,7 @@
 ARG CUDA_VERSION=13.3.0-cudnn-devel-ubuntu24.04
 FROM nvidia/cuda:${CUDA_VERSION}
 
-ARG VLLM_VERSION=0.30.0
+ARG VLLM_VERSION=0.35.0
 ENV VLLM_VERSION=${VLLM_VERSION}
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -22,7 +22,7 @@ RUN python3 -m pip install --no-cache-dir --break-system-packages --ignore-insta
 
 RUN python3 -m pip install --no-cache-dir --break-system-packages \
         "vllm==${VLLM_VERSION}" \
-        "fastapi<0.138" \
+        "fastapi<0.137" \
         hf_transfer \
         huggingface_hub
 
@@ -46,6 +46,8 @@ ENV MAX_NUM_SEQS=3
 ENV MAX_NUM_BATCHED_TOKENS=8192
 ENV NUM_SPECULATIVE_TOKENS=3
 ENV KV_CACHE_DTYPE=fp8
+ENV KV_OFFLOADING_SIZE=
+ENV KV_OFFLOADING_BACKEND=native
 ENV GPU_MEMORY_UTIL=0.92
 ENV TEMPERATURE=0.6
 ENV TOP_P=0.95

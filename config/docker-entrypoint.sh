@@ -103,6 +103,12 @@ case "$CMD" in
         PERF_MODE_FLAG=""
         [[ -n "${PERFORMANCE_MODE:-}" ]] && PERF_MODE_FLAG="--performance-mode ${PERFORMANCE_MODE}"
 
+        # --- Optional KV cache offloading -------------------------------------
+        KV_OFFLOADING_FLAGS=()
+        if [[ -n "${KV_OFFLOADING_SIZE:-}" ]]; then
+            KV_OFFLOADING_FLAGS=(--kv-offloading-size "$KV_OFFLOADING_SIZE" --kv-offloading-backend "${KV_OFFLOADING_BACKEND:-native}")
+        fi
+
         # --- Optional OTel endpoints ----------------------------------------
         OTEL_TRACES_FLAG=""
         [[ -n "${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}" ]] && OTEL_TRACES_FLAG="--otlp-traces-endpoint ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT}"
@@ -131,6 +137,7 @@ case "$CMD" in
         echo "  GDN prefill        : ${GDN_PREFILL_BACKEND:-auto}"
         echo "  KDA prefill        : ${KDA_PREFILL_BACKEND:-auto}"
         echo "  KDA decode         : ${KDA_DECODE_BACKEND:-auto}"
+        echo "  KV offloading      : ${KV_OFFLOADING_SIZE:-off}${KV_OFFLOADING_SIZE:+ GiB (${KV_OFFLOADING_BACKEND:-native})}"
         echo ""
 
         vllm serve "$MODEL_DIR" \
@@ -163,6 +170,7 @@ case "$CMD" in
             ${KDA_PREFILL_FLAG} \
             ${KDA_DECODE_FLAG} \
             ${PERF_MODE_FLAG} \
+            "${KV_OFFLOADING_FLAGS[@]}" \
             --speculative-config "{\"method\": \"mtp\", \"num_speculative_tokens\": ${NUM_SPECULATIVE_TOKENS}}" \
             2>&1 | tee -a "${LOG_DIR}/vllm.log"
         ;;

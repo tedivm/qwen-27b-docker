@@ -229,6 +229,8 @@ All configuration is via environment variables with sensible defaults:
 | `GPU_MEMORY_UTIL` | `0.92` | GPU memory fraction (auto-set to 0.95 for single GPU) |
 | `NUM_SPECULATIVE_TOKENS` | `3` | MTP speculative decoding tokens |
 | `KV_CACHE_DTYPE` | `fp8` | KV cache precision |
+| `KV_OFFLOADING_SIZE` | *(empty/off)* | CPU KV cache offloading buffer size in GiB (total across TP ranks) |
+| `KV_OFFLOADING_BACKEND` | `native` | KV offloading backend: `native` or `lmcache` |
 | `TENSOR_PARALLEL` | *(auto)* | Tensor parallelism (auto-detected from GPU count) |
 | `TEMPERATURE` | `0.6` | Generation temperature |
 | `TOP_P` | `0.95` | Nucleus sampling threshold |
@@ -286,6 +288,8 @@ curl http://localhost:1234/v1/chat/completions \
 | `--dtype auto` | Lets vLLM detect the model's native bfloat16 dtype |
 | `--quantization auto_round` | Matches the Frozenlock weights |
 | `--kv-cache-dtype fp8` | Halves KV memory vs FP16; 250K x 3 seqs fits on 48 GB (set via `KV_CACHE_DTYPE`) |
+| `--kv-offloading-size <GiB>` | Optional CPU KV cache offloading, disabled by default (set via `KV_OFFLOADING_SIZE`) |
+| `--kv-offloading-backend native` | KV offloading backend, only active when size is set (set via `KV_OFFLOADING_BACKEND`) |
 | `--enable-prefix-caching` | Not default for Qwen3.8 hybrid attention; opt in |
 | `--enable-prompt-tokens-details` | Include cached token details in per-prompt usage stats |
 | `--enable-chunked-prefill` | Recommended alongside spec-decode for throughput |
